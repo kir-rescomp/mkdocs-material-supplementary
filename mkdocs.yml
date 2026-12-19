@@ -12,7 +12,7 @@ theme:
   name: material
   # "classic" keeps the Material for MkDocs appearance; Zensical defaults to "modern"
   variant: classic
-  logo: images/kir_oxford_combined_logo.png
+  logo: images/KIR_Research_Computing_Hub_layered_logo_favicon.svg
   favicon: images/kir_standalone_logo.png 
 
   palette:
