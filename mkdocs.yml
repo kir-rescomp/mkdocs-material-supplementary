@@ -10,11 +10,10 @@ repo_url: https://github.com/kir-rescomp/mkdocs-material-supplementary
 
 theme:
   name: material
+  # "classic" keeps the Material for MkDocs appearance; Zensical defaults to "modern"
+  variant: classic
   logo: images/kir_oxford_combined_logo.png
   favicon: images/kir_standalone_logo.png 
-   # 404 page
-  static_templates:
-    - 404.html
 
   palette:
 
@@ -53,11 +52,7 @@ theme:
     - content.code.annotate
 
 
-  # Necessary for search to work properly
-  include_search_page: false
-  search_index_only: true
-
-  # Default values, taken from mkdocs_theme.yml
+  # Also sets the search language
   language: en
   font:
     text: Mukta
@@ -80,8 +75,8 @@ markdown_extensions:
   - pymdownx.caret
   - pymdownx.details
   - pymdownx.emoji:
-      emoji_generator: !!python/name:materialx.emoji.to_svg
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -105,12 +100,9 @@ markdown_extensions:
   - pymdownx.snippets
   - pymdownx.blocks.caption
 
-plugins: 
-  - glightbox:
-      effect: zoom
-      zoomable: true
-  - search:
-      lang: en
+plugins:
+  - glightbox
+  - search
 
 extra_javascript:
   - javascripts/mathjax.js
@@ -129,3 +121,4 @@ extra_css:
   - stylesheets/side-bar.css
   - stylesheets/indexpage_featured_scroll_behaviour.css
   - stylesheets/landingpage_headers.css
+  - stylesheets/admonitions.css

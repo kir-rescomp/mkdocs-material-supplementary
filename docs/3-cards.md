@@ -86,50 +86,50 @@ By default, cards are responsive. You can also use grid with inline styles for f
 ### Inline styke
 
 
-<div class="grid cards" markdown>
+<div class="grid" markdown>
 
--   <div style="background-color: #e3f2fd; padding: 1em; border-radius: 0.2em;" markdown>
-    
-    ![AWS](images/aws.png){ width="80" }
-    
-    __AWS Workshop__
-    
-    ---
-    
-    Cloud infrastructure and deployment
-    
-    [Start :octicons-arrow-right-24:](./aws/){ .md-button }
-    
-    </div>
+<div class="card" style="background-color: #e3f2fd; padding: 1em; border-radius: 0.2em;" markdown>
+
+![AWS](images/aws.png){ width="80" }
+
+__AWS Workshop__
+
+---
+
+Cloud infrastructure and deployment
+
+[Start :octicons-arrow-right-24:](./aws/){ .md-button }
+
+</div>
 
 </div>
 
 ### Custom CSS classes ( cleaner option- Refer to docs/stylesheets/extra.css)
 
-<div class="grid cards" markdown>
+<div class="grid" markdown>
 
--   <div class="card-blue" markdown>
-    
-    ![AWS](images/aws.png){ width="80" }
-    
-    __AWS Workshop__
-    
-    ---
-    
-    [Start Workshop](./aws/){ .md-button }
-    
-    </div>
+<div class="card card-blue" markdown>
 
--   <div class="card-orange" markdown>
-    
-    ![Azure](images/azure.png){ width="80" }
-    
-    __Azure Workshop__
-    
-    ---
-    
-    [Start Workshop](./azure/){ .md-button }
-    
-    </div>
+![AWS](images/aws.png){ width="80" }
+
+__AWS Workshop__
+
+---
+
+[Start Workshop](./aws/){ .md-button }
+
+</div>
+
+<div class="card card-orange" markdown>
+
+![Azure](images/azure.png){ width="80" }
+
+__Azure Workshop__
+
+---
+
+[Start Workshop](./azure/){ .md-button }
+
+</div>
 
 </div>

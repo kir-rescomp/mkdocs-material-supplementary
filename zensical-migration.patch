@@ -1,0 +1,266 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index d772059..99b795d 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -5,14 +5,29 @@ on:
+   push:
+     branches:
+       - main
+-      
++
++permissions:
++  contents: read
++  pages: write
++  id-token: write
++
+ jobs:
+   deploy:
++    environment:
++      name: github-pages
++      url: ${{ steps.deployment.outputs.page_url }}
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/setup-python@v5
++      - uses: actions/configure-pages@v6
++      - uses: actions/checkout@v7
++      - uses: actions/setup-python@v6
+         with:
+           python-version: 3.x
+       - run: pip install -r requirements.txt 
+-      - run: mkdocs gh-deploy --force
++      - run: zensical build --clean
++      - uses: actions/upload-pages-artifact@v5
++        with:
++          # Must match site_dir in mkdocs.yml
++          path: public
++      - uses: actions/deploy-pages@v5
++        id: deployment
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..2c027a4
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,6 @@
++# Zensical build output and cache
++/public/
++/.cache/
++
++# Python virtual environment
++/.venv/
+diff --git a/README.md b/README.md
+index 2194100..aefdb55 100644
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,15 @@
+ # `mkdocs-material` Supplementary 
+ This is the Research and Development space for KIR Research Computing `mkdocs-material` themes, admonitions, attributes,etc
++
++The site is built with [Zensical](https://zensical.org/), using the existing `mkdocs.yml`.
++
++## Local preview
++
++```bash
++python3 -m venv .venv
++source .venv/bin/activate
++pip install -r requirements.txt
++zensical serve
++```
++
++Pushing to `main` builds the site and deploys it to GitHub Pages. The Pages source for the repository must be set to **GitHub Actions**.
+diff --git a/docs/0-buttons.md b/docs/0-buttons.md
+index 1687471..c3014c4 100644
+--- a/docs/0-buttons.md
++++ b/docs/0-buttons.md
+@@ -16,7 +16,7 @@
+ </div>
+ 
+ <a href="#link" class="md-button md-button--primary">
+-  <img src="./images/kir_oxford_combined_logo.png" style="height: 20px; vertical-align: middle; margin-right: 8px;">
++  <img src="./images/kir_oxford_combined_logo.png" class="off-glb" style="height: 20px; vertical-align: middle; margin-right: 8px;">
+   Button Text
+ </a>
+ 
+diff --git a/docs/1-popup.md b/docs/1-popup.md
+index 3370133..fc7a962 100644
+--- a/docs/1-popup.md
++++ b/docs/1-popup.md
+@@ -7,7 +7,7 @@
+     <span onclick="document.getElementById('myModal').style.display='none'" style="color:#aaa; float:right; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
+     <h2>How to use <code>ls</code> command</h2>
+     <p>
+-        <center><img src="../images/aws.png" width="100"/></center>
++        <center><img src="images/aws.png" width="100"/></center>
+         <br>
+         This is a test system to check the popup. 
+         It shouldt trigger a popup in the middle of the page
+diff --git a/docs/3-cards.md b/docs/3-cards.md
+index ac97223..0462473 100644
+--- a/docs/3-cards.md
++++ b/docs/3-cards.md
+@@ -86,50 +86,50 @@ By default, cards are responsive. You can also use grid with inline styles for f
+ ### Inline styke
+ 
+ 
+-<div class="grid cards" markdown>
++<div class="grid" markdown>
+ 
+--   <div style="background-color: #e3f2fd; padding: 1em; border-radius: 0.2em;" markdown>
+-    
+-    ![AWS](images/aws.png){ width="80" }
+-    
+-    __AWS Workshop__
+-    
+-    ---
+-    
+-    Cloud infrastructure and deployment
+-    
+-    [Start :octicons-arrow-right-24:](./aws/){ .md-button }
+-    
+-    </div>
++<div class="card" style="background-color: #e3f2fd; padding: 1em; border-radius: 0.2em;" markdown>
++
++![AWS](images/aws.png){ width="80" }
++
++__AWS Workshop__
++
++---
++
++Cloud infrastructure and deployment
++
++[Start :octicons-arrow-right-24:](./aws/){ .md-button }
++
++</div>
+ 
+ </div>
+ 
+ ### Custom CSS classes ( cleaner option- Refer to docs/stylesheets/extra.css)
+ 
+-<div class="grid cards" markdown>
++<div class="grid" markdown>
+ 
+--   <div class="card-blue" markdown>
+-    
+-    ![AWS](images/aws.png){ width="80" }
+-    
+-    __AWS Workshop__
+-    
+-    ---
+-    
+-    [Start Workshop](./aws/){ .md-button }
+-    
+-    </div>
++<div class="card card-blue" markdown>
+ 
+--   <div class="card-orange" markdown>
+-    
+-    ![Azure](images/azure.png){ width="80" }
+-    
+-    __Azure Workshop__
+-    
+-    ---
+-    
+-    [Start Workshop](./azure/){ .md-button }
+-    
+-    </div>
++![AWS](images/aws.png){ width="80" }
++
++__AWS Workshop__
++
++---
++
++[Start Workshop](./aws/){ .md-button }
++
++</div>
++
++<div class="card card-orange" markdown>
++
++![Azure](images/azure.png){ width="80" }
++
++__Azure Workshop__
++
++---
++
++[Start Workshop](./azure/){ .md-button }
++
++</div>
+ 
+ </div>
+diff --git a/mkdocs.yml b/mkdocs.yml
+index 3f06a55..a5d6221 100644
+--- a/mkdocs.yml
++++ b/mkdocs.yml
+@@ -10,11 +10,10 @@ repo_url: https://github.com/kir-rescomp/mkdocs-material-supplementary
+ 
+ theme:
+   name: material
++  # "classic" keeps the Material for MkDocs appearance; Zensical defaults to "modern"
++  variant: classic
+   logo: images/kir_oxford_combined_logo.png
+   favicon: images/kir_standalone_logo.png 
+-   # 404 page
+-  static_templates:
+-    - 404.html
+ 
+   palette:
+ 
+@@ -53,11 +52,7 @@ theme:
+     - content.code.annotate
+ 
+ 
+-  # Necessary for search to work properly
+-  include_search_page: false
+-  search_index_only: true
+-
+-  # Default values, taken from mkdocs_theme.yml
++  # Also sets the search language
+   language: en
+   font:
+     text: Mukta
+@@ -80,8 +75,8 @@ markdown_extensions:
+   - pymdownx.caret
+   - pymdownx.details
+   - pymdownx.emoji:
+-      emoji_generator: !!python/name:materialx.emoji.to_svg
+-      emoji_index: !!python/name:material.extensions.emoji.twemoji
++      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
++      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+   - pymdownx.highlight:
+       anchor_linenums: true
+   - pymdownx.inlinehilite
+@@ -105,12 +100,9 @@ markdown_extensions:
+   - pymdownx.snippets
+   - pymdownx.blocks.caption
+ 
+-plugins: 
+-  - glightbox:
+-      effect: zoom
+-      zoomable: true
+-  - search:
+-      lang: en
++plugins:
++  - glightbox
++  - search
+ 
+ extra_javascript:
+   - javascripts/mathjax.js
+diff --git a/requirements.txt b/requirements.txt
+index adfa83a..5fe04bb 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,14 +1 @@
+-# requirements for core
+-mergedeep
+-mkdocs-material
+-cairosvg
+-pillow
+-
+-# requirements for integration
+-mkdocs-get-deps
+-mkdocs-git-revision-date-localized-plugin
+-mkdocs-glightbox
+-mkdocs-material-extensions
+-mkdocs-awesome-pages-plugin
+-mkdocs-rss-plugin
+-mkdocs-macros-plugin
++zensical~=0.1.7
