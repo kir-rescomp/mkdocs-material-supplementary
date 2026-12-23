@@ -16,7 +16,7 @@
 </div>
 
 <a href="#link" class="md-button md-button--primary">
-  <img src="./images/kir_oxford_combined_logo.png" style="height: 20px; vertical-align: middle; margin-right: 8px;">
+  <img src="./images/kir_oxford_combined_logo.png" class="off-glb" style="height: 20px; vertical-align: middle; margin-right: 8px;">
   Button Text
 </a>
 

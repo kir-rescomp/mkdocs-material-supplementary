@@ -7,7 +7,7 @@
     <span onclick="document.getElementById('myModal').style.display='none'" style="color:#aaa; float:right; font-size:28px; font-weight:bold; cursor:pointer;">&times;</span>
     <h2>How to use <code>ls</code> command</h2>
     <p>
-        <center><img src="../images/aws.png" width="100"/></center>
+        <center><img src="images/aws.png" width="100"/></center>
         <br>
         This is a test system to check the popup. 
         It shouldt trigger a popup in the middle of the page
