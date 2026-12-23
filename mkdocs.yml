@@ -121,3 +121,4 @@ extra_css:
   - stylesheets/side-bar.css
   - stylesheets/indexpage_featured_scroll_behaviour.css
   - stylesheets/landingpage_headers.css
+  - stylesheets/admonitions.css
